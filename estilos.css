@@ -1,0 +1,160 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+}
+
+/* Contenedor principal estilo "Tabla/Boceto" */
+.cv-container {
+    width: 800px;
+    background-color: #fff;
+    /* Usamos CSS Grid para hacer la estructura exacta de tu dibujo */
+    display: grid;
+    grid-template-columns: 35% 65%; /* 35% izquierda, 65% derecha */
+    border: 2px solid #333; /* Borde exterior del CV */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* --- CELDAS DE LA CUADRÍCULA --- */
+
+/* Celda 1: Arriba Izquierda (Foto) */
+.top-left {
+    border-right: 2px solid #333; /* Línea vertical central */
+    border-bottom: 2px solid #333; /* Línea horizontal superior */
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Celda 2: Arriba Derecha (Presentación) */
+.top-right {
+    border-bottom: 2px solid #333; /* Línea horizontal superior */
+    padding: 20px 40px;
+}
+
+/* Celda 3: Abajo Izquierda (Habilidades, Cursos) */
+.bottom-left {
+    border-right: 2px solid #333; /* Línea vertical central */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Celda 4: Abajo Derecha (Antecedentes) */
+.bottom-right {
+    padding: 20px 40px;
+}
+
+/* Pie de página (La franja de abajo de tu dibujo) */
+.cv-footer {
+    grid-column: 1 / 3; /* Ocupa las dos columnas */
+    border-top: 2px solid #333; /* Línea horizontal inferior */
+    height: 40px;
+}
+
+/* --- ESTILOS INTERNOS --- */
+
+/* Contenedor de la foto */
+.foto-placeholder {
+    width: 160px;
+    height: 180px; /* Tamaño del área de la foto (rectangular como el boceto) */
+    background-color: #eee;
+    border: 2px solid #555;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.foto-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Para que la imagen no se estire */
+}
+
+/* Títulos */
+h1 {
+    font-size: 2em;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #111;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 1.3em;
+    color: #222;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+/* Estilos Columna Izquierda */
+.bottom-left section {
+    width: 100%;
+    text-align: center; /* Títulos centrados a la izquierda */
+    margin-bottom: 10px;
+}
+
+.bottom-left h2 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+
+.bottom-left ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bottom-left li {
+    padding: 4px 0;
+    color: #444;
+}
+
+/* El separador "- o -" de tu dibujo */
+.separador {
+    text-align: center;
+    font-weight: bold;
+    color: #777;
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+/* Estilos Columna Derecha */
+p {
+    line-height: 1.6;
+    color: #444;
+    margin-top: 0;
+}
+
+.antecedente-block {
+    margin-bottom: 25px;
+}
+
+.antecedente-fecha {
+    font-weight: bold;
+    display: block;
+    color: #555;
+    margin-bottom: 3px;
+}
+
+.antecedente-titulo {
+    font-weight: bold;
+    font-size: 1.1em;
+    display: block;
+    color: #222;
+    margin-bottom: 3px;
+}
+
+.antecedente-entidad {
+    font-style: italic;
+    display: block;
+    color: #666;
+    margin-bottom: 8px;
+}
