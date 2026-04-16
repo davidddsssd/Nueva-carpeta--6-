@@ -1,160 +1,133 @@
-/* Estilos generales */
+/* Configuración básica para que todo se mida correctamente */
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
+    background-color: #333; /* Fondo oscuro para que resalte la hoja blanca */
     margin: 0;
-    padding: 20px;
-    background-color: #f4f4f4;
+    padding: 40px 20px;
     display: flex;
     justify-content: center;
+    color: #000;
 }
 
-/* Contenedor principal estilo "Tabla/Boceto" */
-.cv-container {
-    width: 800px;
+/* La "hoja" principal del currículum */
+.cv-wrapper {
+    width: 850px;
     background-color: #fff;
-    /* Usamos CSS Grid para hacer la estructura exacta de tu dibujo */
-    display: grid;
-    grid-template-columns: 35% 65%; /* 35% izquierda, 65% derecha */
-    border: 2px solid #333; /* Borde exterior del CV */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-/* --- CELDAS DE LA CUADRÍCULA --- */
-
-/* Celda 1: Arriba Izquierda (Foto) */
-.top-left {
-    border-right: 2px solid #333; /* Línea vertical central */
-    border-bottom: 2px solid #333; /* Línea horizontal superior */
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Celda 2: Arriba Derecha (Presentación) */
-.top-right {
-    border-bottom: 2px solid #333; /* Línea horizontal superior */
-    padding: 20px 40px;
-}
-
-/* Celda 3: Abajo Izquierda (Habilidades, Cursos) */
-.bottom-left {
-    border-right: 2px solid #333; /* Línea vertical central */
-    padding: 20px;
+    border: 2px solid #000; /* Borde negro exterior completo */
     display: flex;
     flex-direction: column;
+}
+
+/* --- ENCABEZADO --- */
+.header {
+    display: flex;
     align-items: center;
+    padding: 30px 40px;
+    border-bottom: 2px solid #000; /* Línea horizontal debajo del encabezado */
 }
 
-/* Celda 4: Abajo Derecha (Antecedentes) */
-.bottom-right {
-    padding: 20px 40px;
-}
-
-/* Pie de página (La franja de abajo de tu dibujo) */
-.cv-footer {
-    grid-column: 1 / 3; /* Ocupa las dos columnas */
-    border-top: 2px solid #333; /* Línea horizontal inferior */
-    height: 40px;
-}
-
-/* --- ESTILOS INTERNOS --- */
-
-/* Contenedor de la foto */
-.foto-placeholder {
-    width: 160px;
-    height: 180px; /* Tamaño del área de la foto (rectangular como el boceto) */
-    background-color: #eee;
-    border: 2px solid #555;
+/* El círculo de la foto */
+.photo-box {
+    width: 150px;
+    height: 150px;
+    border: 2px solid #000;
+    border-radius: 50%; /* Esto hace que sea un círculo */
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    text-align: center;
+    margin-right: 40px; /* Espacio entre la foto y el nombre */
+    overflow: hidden; /* Corta las esquinas de la imagen cuadrada */
+    background-color: #fff;
 }
 
-.foto-placeholder img {
+.photo-box img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Para que la imagen no se estire */
+    object-fit: cover;
 }
 
-/* Títulos */
-h1 {
-    font-size: 2em;
-    margin-top: 0;
-    margin-bottom: 15px;
-    color: #111;
-    text-transform: uppercase;
+.name-box h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.2em;
+}
+
+.name-box p {
+    margin: 0;
+    font-size: 1.1em;
+}
+
+
+/* --- CONTENIDO PRINCIPAL (CUADRÍCULA) --- */
+.main-content {
+    display: grid;
+    grid-template-columns: 35% 65%; /* Proporción de las columnas */
+    flex-grow: 1; /* Ocupa el espacio disponible */
+}
+
+.sidebar {
+    padding: 30px 40px;
+    border-right: 2px solid #000; /* Línea vertical separadora */
+}
+
+.content {
+    padding: 30px 40px;
 }
 
 h2 {
-    font-size: 1.3em;
-    color: #222;
-    margin-bottom: 15px;
-    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5em;
 }
 
-/* Estilos Columna Izquierda */
-.bottom-left section {
-    width: 100%;
-    text-align: center; /* Títulos centrados a la izquierda */
-    margin-bottom: 10px;
+/* Espaciado entre secciones de las columnas */
+.sidebar section {
+    margin-bottom: 35px;
 }
 
-.bottom-left h2 {
-    font-size: 1.1em;
-    margin-bottom: 5px;
+.content section {
+    margin-bottom: 45px;
 }
 
-.bottom-left ul {
-    list-style-type: none;
+/* Estilos de las listas (Los guiones) */
+ul {
+    list-style-type: none; /* Quita los puntos por defecto */
     padding: 0;
     margin: 0;
 }
 
-.bottom-left li {
-    padding: 4px 0;
-    color: #444;
+li {
+    margin-bottom: 15px;
+    font-size: 1.05em;
+    line-height: 1.4;
 }
 
-/* El separador "- o -" de tu dibujo */
-.separador {
-    text-align: center;
-    font-weight: bold;
-    color: #777;
-    margin: 15px 0;
-    letter-spacing: 2px;
+/* Agrega un guion automáticamente antes de cada elemento de la lista */
+li::before {
+    content: "- ";
 }
 
-/* Estilos Columna Derecha */
-p {
-    line-height: 1.6;
-    color: #444;
-    margin-top: 0;
+
+/* --- PIE DE PÁGINA --- */
+.footer {
+    display: flex;
+    justify-content: space-between; /* Distribuye los íconos uniformemente */
+    align-items: center;
+    padding: 20px 40px;
+    border-top: 2px solid #000; /* Línea horizontal arriba del pie de página */
 }
 
-.antecedente-block {
-    margin-bottom: 25px;
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre el ícono y el texto */
+    font-size: 0.95em;
 }
 
-.antecedente-fecha {
-    font-weight: bold;
-    display: block;
-    color: #555;
-    margin-bottom: 3px;
-}
-
-.antecedente-titulo {
-    font-weight: bold;
-    font-size: 1.1em;
-    display: block;
-    color: #222;
-    margin-bottom: 3px;
-}
-
-.antecedente-entidad {
-    font-style: italic;
-    display: block;
-    color: #666;
-    margin-bottom: 8px;
+.icon {
+    font-size: 1.8em; /* Tamaño de los emojis/íconos */
 }
