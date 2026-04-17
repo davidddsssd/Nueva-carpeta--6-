@@ -1,11 +1,10 @@
-/* Configuración básica para que todo se mida correctamente */
 * {
     box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #333; /* Fondo oscuro para que resalte la hoja blanca */
+    background-color: #333;
     margin: 0;
     padding: 40px 20px;
     display: flex;
@@ -13,35 +12,32 @@ body {
     color: #000;
 }
 
-/* La "hoja" principal del currículum */
 .cv-wrapper {
     width: 850px;
     background-color: #fff;
-    border: 2px solid #000; /* Borde negro exterior completo */
+    border: 2px solid #000;
     display: flex;
     flex-direction: column;
 }
 
-/* --- ENCABEZADO --- */
 .header {
     display: flex;
     align-items: center;
     padding: 30px 40px;
-    border-bottom: 2px solid #000; /* Línea horizontal debajo del encabezado */
+    border-bottom: 2px solid #000;
 }
 
-/* El círculo de la foto */
 .photo-box {
     width: 150px;
     height: 150px;
     border: 2px solid #000;
-    border-radius: 50%; /* Esto hace que sea un círculo */
+    border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     text-align: center;
-    margin-right: 40px; /* Espacio entre la foto y el nombre */
-    overflow: hidden; /* Corta las esquinas de la imagen cuadrada */
+    margin-right: 40px;
+    overflow: hidden;
     background-color: #fff;
 }
 
@@ -61,17 +57,15 @@ body {
     font-size: 1.1em;
 }
 
-
-/* --- CONTENIDO PRINCIPAL (CUADRÍCULA) --- */
 .main-content {
     display: grid;
-    grid-template-columns: 35% 65%; /* Proporción de las columnas */
-    flex-grow: 1; /* Ocupa el espacio disponible */
+    grid-template-columns: 35% 65%;
+    flex-grow: 1;
 }
 
 .sidebar {
     padding: 30px 40px;
-    border-right: 2px solid #000; /* Línea vertical separadora */
+    border-right: 2px solid #000;
 }
 
 .content {
@@ -84,7 +78,6 @@ h2 {
     font-size: 1.5em;
 }
 
-/* Espaciado entre secciones de las columnas */
 .sidebar section {
     margin-bottom: 35px;
 }
@@ -93,9 +86,8 @@ h2 {
     margin-bottom: 45px;
 }
 
-/* Estilos de las listas (Los guiones) */
 ul {
-    list-style-type: none; /* Quita los puntos por defecto */
+    list-style-type: none;
     padding: 0;
     margin: 0;
 }
@@ -106,28 +98,25 @@ li {
     line-height: 1.4;
 }
 
-/* Agrega un guion automáticamente antes de cada elemento de la lista */
 li::before {
     content: "- ";
 }
 
-
-/* --- PIE DE PÁGINA --- */
 .footer {
     display: flex;
-    justify-content: space-between; /* Distribuye los íconos uniformemente */
+    justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    border-top: 2px solid #000; /* Línea horizontal arriba del pie de página */
+    border-top: 2px solid #000;
 }
 
 .contact-item {
     display: flex;
     align-items: center;
-    gap: 10px; /* Espacio entre el ícono y el texto */
+    gap: 10px;
     font-size: 0.95em;
 }
 
 .icon {
-    font-size: 1.8em; /* Tamaño de los emojis/íconos */
+    font-size: 1.8em;
 }
