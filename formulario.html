@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario de Usuario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1>Gestión de Usuarios</h1>
+        <p>Formulario para registrar nuevos usuarios.</p>
+      </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="./index.html">Inicio</a>
+        <a class="nav-link active" href="./formulario.html">Formulario</a>
+      </nav>
+    </header>
+
+    <main class="container form-layout">
+      <section class="form-card">
+        <div class="card-header">
+          <h2>Nuevo usuario</h2>
+          <p>Completa los campos para simular la creación de un registro.</p>
+        </div>
+
+        <form id="userForm" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="name">Nombre completo</label>
+              <input id="name" name="name" type="text" placeholder="Ej. Ana Torres" />
+              <small class="error-message" data-error-for="name"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" placeholder="ana@correo.com" />
+              <small class="error-message" data-error-for="email"></small>
+            </div>
+
+            <div class="field">
+              <label for="phone">Teléfono</label>
+              <input id="phone" name="phone" type="tel" placeholder="987654321" />
+              <small class="error-message" data-error-for="phone"></small>
+            </div>
+
+            <div class="field">
+              <label for="website">Sitio web</label>
+              <input id="website" name="website" type="text" placeholder="www.ejemplo.com" />
+              <small class="error-message" data-error-for="website"></small>
+            </div>
+
+            <div class="field">
+              <label for="company">Empresa</label>
+              <input id="company" name="company" type="text" placeholder="Nombre de la empresa" />
+              <small class="error-message" data-error-for="company"></small>
+            </div>
+
+            <div class="field">
+              <label for="city">Ciudad</label>
+              <input id="city" name="city" type="text" placeholder="Lima" />
+              <small class="error-message" data-error-for="city"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bio">Observaciones</label>
+            <textarea id="bio" name="bio" rows="4" placeholder="Agrega un comentario"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Guardar usuario</button>
+            <button class="btn btn-secondary" type="reset">Limpiar</button>
+          </div>
+
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="info-card">
+        <h3>¿Qué incluye esta app?</h3>
+        <ul>
+          <li>Navegación compartida entre páginas.</li>
+          <li>Formulario con validaciones individuales.</li>
+          <li>Tabla con jQuery DataTables.</li>
+          <li>Uso de arreglos, objetos y funciones en JavaScript.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

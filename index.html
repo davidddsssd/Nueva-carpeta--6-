@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebApp Usuarios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1>Gestión de Usuarios</h1>
+        <p>Aplicación web con jQuery, DataTables y formularios.</p>
+      </div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link active" href="./index.html">Inicio</a>
+        <a class="nav-link" href="./formulario.html">Formulario</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero-card">
+        <div>
+          <p class="eyebrow">Unidad 3 · Desarrollo de Aplicaciones Web</p>
+          <h2>Datos de usuarios en una tabla interactiva</h2>
+          <p>
+            La información se obtiene desde JSONPlaceholder y se combina con los nuevos
+            registros que ingreses desde el formulario.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="./formulario.html">Crear nuevo usuario</a>
+      </section>
+
+      <section class="table-card">
+        <div class="card-header">
+          <h3>Listado de usuarios</h3>
+          <span id="statusText">Cargando datos...</span>
+        </div>
+        <div class="table-wrapper">
+          <table id="userTable" class="display">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Empresa</th>
+                <th>Teléfono</th>
+                <th>Sitio web</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
